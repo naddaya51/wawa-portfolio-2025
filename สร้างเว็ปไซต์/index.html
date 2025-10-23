@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>เว็บไซต์แนะนำตัวของฉัน - ณัฐธิดา</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 🩷 พื้นฐาน */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Prompt', sans-serif;
+            /* 🎨 พื้นหลังสว่างและนุ่มนวล */
+            background: linear-gradient(135deg, #fffaeb, #fff0f0); 
+            color: #3d2e24; 
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+
+        /* 🌸 เมนูนำทาง */
+        nav {
+            background: #ffccb8; /* สีชมพู/ส้มอ่อนที่สดใส */
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px; 
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(255, 154, 112, 0.3); 
+            z-index: 10;
+        }
+        nav a {
+            color: #4b3a2f;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        nav a.active { 
+            background-color: #ff9a70; /* สีส้มสดใสขึ้น */
+            color: #fff;
+        }
+        nav a:hover {
+            color: #fff;
+            background-color: #ff7043; /* สีส้มเข้มขึ้นเมื่อ Hover */
+        }
+
+        /* 🪞 ส่วนของแต่ละหน้า */
+        section {
+            padding: 100px 20px 60px;
+            margin: 40px auto;
+            max-width: 900px;
+            background: #ffffff; 
+            border-radius: 25px; 
+            box-shadow: 0 8px 20px rgba(255, 160, 130, 0.2); 
+            display: none; 
+        }
+
+        section.active {
+            display: block; 
+            animation: fadeIn 0.5s ease-in-out; 
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: #ff8c63; /* สีส้มอมชมพูที่สดใส */
+            border-bottom: 3px solid #ffccb8; 
+            display: inline-block;
+            margin-bottom: 25px; 
+            font-weight: 700;
+            padding-bottom: 5px;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+
+        /* 🏠 หน้าแรก */
+        .profile {
+            text-align: center;
+        }
+        /* รูปโปรไฟล์ */
+        .profile img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 4px solid #ffccb8;
+            transition: transform 0.5s ease, box-shadow 0.5s ease; 
+        }
+        .profile img:hover {
+            transform: scale(1.1); 
+            box-shadow: 0 0 0 8px rgba(255, 154, 112, 0.3);
+        }
+        .profile h1 {
+            font-size: 28px;
+            color: #4b3a2f;
+        }
+        .profile p {
+            color: #5e4b40;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+
+        .introduction {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #f2c9b4;
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        .contact-info-short { 
+            margin-top: 30px;
+            padding: 15px;
+            border: 1px dashed #ffccb8;
+            border-radius: 10px;
+            display: inline-block;
+            text-align: left;
+            background-color: #fff3ed;
+        }
+        .contact-info-short p {
+            margin: 5px 0;
+            font-size: 15px;
+        }
+
+        .about-list {
+            text-align: left;
+            margin: 25px auto;
+            display: inline-block;
+        }
+        .about-list li {
+            list-style: none;
+            padding: 5px 0;
+        }
+        .buttons {
+            margin-top: 20px;
+        }
+        .btn {
+            background-color: #ffab82; 
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin: 5px;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #ff8c63; 
+        }
+
+        /* 🎓 สไตล์สำหรับตารางการศึกษาและใบรับรอง */
+        .edu-table {
+            width: 100%;
+            border-collapse: collapse; 
+            margin-top: 20px;
+            margin-bottom: 30px; 
+        }
+        .edu-table th, .edu-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #f2c9b4;
+        }
+        .edu-table th {
+            background-color: #ffe6d9; 
+            color: #4b3a2f;
+            font-weight: 600;
+            border-top: 1px solid #f2c9b4;
+        }
+        .edu-table tr:nth-child(even) { 
+            background-color: #fff3ed;
+        }
+        .edu-table tr:hover {
+            background-color: #fff3f0;
+        }
+        .edu-table td:first-child { 
+            font-weight: 600;
+            color: #ff8c63;
+        }
+        
+        .certificate-list { 
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 30px;
+        }
+        .certificate-list li {
+            background: #fff3ed;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-left: 5px solid #ff8c63; 
+            border-radius: 5px;
+            font-size: 15px;
+        }
+        .certificate-list li p { 
+            margin: 0; 
+            font-size: 14px; 
+            color: #7a6559;
+        }
+
+        /* สไตล์สำหรับรูปภาพใบรับรองใหม่ */
+        .certificate-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .certificate-gallery img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .certificate-gallery img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 12px rgba(255, 154, 112, 0.3);
+        }
+
+        .future {
+            background: #fff1ea;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        /* ⚙️ ทักษะและความสามารถ */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+        .skill-card {
+            background: #ffecdf;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            color: #4b3a2f;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: background 0.3s, transform 0.3s;
+        }
+        .skill-card:hover {
+            background: #ffdabf;
+            transform: translateY(-2px);
+        }
+
+        /* 🌼 งานอดิเรก */
+        .hobby-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .hobby-card {
+            background: #fff8f5; 
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid #ffccb8; 
+            box-shadow: 0 5px 15px rgba(255, 170, 140, 0.15); 
+        }
+        .hobby-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 160, 130, 0.3);
+        }
+        .hobby-card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            object-fit: cover;
+            height: 120px; 
+        }
+
+        /* ☎️ ช่องทางติดต่อ */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        input, textarea {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #e5c7b8;
+            font-family: 'Prompt', sans-serif;
+            transition: border-color 0.3s;
+        }
+        input:focus, textarea:focus {
+            border-color: #ff9a70;
+            outline: none;
+        }
+        button[type="submit"] {
+            background-color: #ffab82;
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button[type="submit"]:hover {
+            background-color: #ff8c63;
+        }
+        .social-links {
+            margin-top: 25px;
+            text-align: center;
+        }
+        .social-links a {
+            display: inline-block;
+            margin: 5px 10px;
+            color: #ff8c63;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 1.1em;
+        }
+        .social-links a:hover {
+            color: #ff7043;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #9b8374;
+            font-size: 14px;
+        }
+        
+        /* 🌟 ส่วนตกแต่งด้านข้าง (Decoration Elements) */
+        .decoration-element, 
+        .decoration-heart, 
+        .decoration-star, 
+        .decoration-sparkle, 
+        .decoration-small-heart, 
+        .decoration-circle {
+            position: fixed; 
+            opacity: 0.6;
+            z-index: -1; 
+            pointer-events: none; 
+            text-shadow: 0 0 5px rgba(255, 170, 140, 0.5); 
+        }
+
+        /* รูปทรงวงกลมเดิม */
+        .decoration-element {
+            width: 50px; 
+            height: 50px;
+            background-color: rgba(255, 204, 184, 0.6); 
+            border-radius: 50%; 
+            animation: floatUp 15s infinite ease-in-out; 
+        }
+        .decoration-element.one {
+            top: 10%; left: 5%; width: 40px; height: 40px; background-color: rgba(255, 224, 213, 0.7); animation-duration: 12s; animation-delay: 0s;
+        }
+        .decoration-element.two {
+            top: 60%; left: 8%; width: 60px; height: 60px; background-color: rgba(255, 170, 140, 0.5); border-radius: 30%; animation-duration: 18s; animation-delay: 3s;
+        }
+        .decoration-element.three {
+            top: 30%; right: 7%; width: 70px; height: 70px; background-color: rgba(255, 200, 150, 0.6); animation-duration: 16s; animation-delay: 6s;
+        }
+        .decoration-element.four {
+            top: 85%; right: 10%; width: 50px; height: 50px; background-color: rgba(255, 230, 200, 0.7); border-radius: 40%; animation-duration: 14s; animation-delay: 9s;
+        }
+
+        /* หัวใจและดาว (แบบเดิมและเพิ่ม) */
+        .decoration-heart { font-size: 28px; color: #ff9a70; animation: floatUpDown 10s infinite ease-in-out; }
+        .decoration-star { font-size: 20px; color: #ffb8c5; animation: floatUpDown 10s infinite ease-in-out; }
+
+        .heart-one { top: 25%; left: 15%; animation-duration: 11s; animation-delay: 1s; }
+        .star-one { top: 70%; left: 1%; font-size: 16px; animation-duration: 15s; animation-delay: 4s; transform: rotate(15deg); }
+        .heart-two { top: 50%; right: 18%; font-size: 32px; animation-duration: 9s; animation-delay: 6s; }
+        .star-two { top: 5%; right: 20%; font-size: 20px; animation-duration: 13s; animation-delay: 8s; transform: rotate(-15deg); }
+
+        /* ✨ องค์ประกอบตกแต่งเพิ่มเติม (เพื่อความ 'รก') */
+        .decoration-sparkle {
+            color: #ffd800;
+            font-size: 25px;
+            animation: twinkle 1s infinite alternate, floatUpDown 15s infinite ease-in-out;
+        }
+        .sparkle-a { top: 15%; right: 23%; animation-duration: 12s; animation-delay: 2s; }
+        .sparkle-b { bottom: 10%; left: 20%; font-size: 18px; animation-duration: 18s; animation-delay: 5s; }
+
+        .decoration-small-heart {
+            width: 15px; height: 15px;
+            background-color: #ff9a70;
+            border-radius: 50%;
+            animation: floatUp 10s infinite ease-in-out reverse; 
+        }
+        .small-heart-a { top: 40%; left: 1%; animation-duration: 9s; animation-delay: 1s; }
+        .small-heart-b { bottom: 5%; right: 2%; animation-duration: 11s; animation-delay: 7s; }
+
+        .decoration-circle {
+            width: 25px; height: 25px;
+            background-color: rgba(255, 170, 140, 0.4);
+            border-radius: 50%;
+            animation: floatUpDown 8s infinite linear, rotateSlow 20s infinite linear; 
+        }
+        .circle-a { top: 75%; right: 25%; animation-duration: 10s; animation-delay: 3s; }
+        .circle-b { top: 60%; left: 22%; animation-duration: 14s; animation-delay: 5s; }
+
+        .heart-three { top: 90%; left: 15%; font-size: 24px; animation-duration: 17s; animation-delay: 8s; }
+        .star-three { top: 20%; left: 25%; font-size: 14px; color: #ffab82; animation-duration: 13s; animation-delay: 10s; }
+
+
+        /* ------------------------------------- */
+        /* 🔑 Keyframe Animations */
+        /* ------------------------------------- */
+
+        /* แอนิเมชันสำหรับวงกลม (Float Up/Rotate) */
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.7; }
+            50% { transform: translateY(-20px) rotate(10deg) scale(1.05); opacity: 0.8; }
+            100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.7; }
+        }
+
+        /* แอนิเมชันสำหรับหัวใจ/ดาว (Float UpDown) */
+        @keyframes floatUpDown {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-25px) translateX(10px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* แอนิเมชันสำหรับกระพริบ (Sparkle) */
+        @keyframes twinkle {
+            from { opacity: 0.2; }
+            to { opacity: 0.9; }
+        }
+
+        /* แอนิเมชันสำหรับหมุน (Circle) */
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+
+        @media (max-width: 768px) {
+            nav { flex-wrap: wrap; gap: 10px; }
+            section { margin: 20px; padding: 80px 15px; }
+            .edu-table th, .edu-table td { font-size: 14px; padding: 10px; }
+            .skill-card { font-size: 14px; padding: 8px 12px; }
+            .certificate-gallery { grid-template-columns: repeat(2, 1fr); }
+            .hobby-gallery { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); } 
+            .hobby-card img { height: 100px; }
+            
+            /* ซ่อนองค์ประกอบตกแต่งทั้งหมดเมื่อหน้าจอเล็ก */
+            .decoration-element, 
+            .decoration-heart, 
+            .decoration-star, 
+            .decoration-sparkle, 
+            .decoration-small-heart, 
+            .decoration-circle {
+                display: none; 
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="#" data-target="home" class="nav-link active">หน้าแรก</a>
+        <a href="#" data-target="education" class="nav-link">ประวัติการศึกษา</a>
+        <a href="#" data-target="skills" class="nav-link">ทักษะ</a>
+        <a href="#" data-target="hobby" class="nav-link">งานอดิเรก</a>
+        <a href="#" data-target="contact" class="nav-link">ติดต่อ</a>
+    </nav>
+
+    <section id="home" class="active">
+        <div class="profile">
+            <img src="ตัวเอง1.jpg" alt="รูปโปรไฟล์ วาวา">
+            <h1>นางสาวณัฐธิดา ยาติกุล</h1>
+            <p>นักเรียนที่รักความสงบ ชอบจัดของ ฟังเพลง และชอบเรียนรู้สิ่งใหม่ๆ 💕</p>
+
+            <ul class="about-list">
+                <li>💻 สนใจด้านเทคโนโลยีและคอมพิวเตอร์</li>
+                <li>🧹 ชอบจัดของและทำความสะอาด</li>
+                <li>🌷 ชอบอยู่ในที่เงียบสงบกับคนที่รัก</li>
+            </ul>
+
+            <div class="buttons">
+                <a href="#" class="btn" onclick="showSection('education')">ประวัติการศึกษา</a>
+                <a href="#" class="btn" onclick="showSection('skills')">ทักษะของฉัน</a>
+                <a href="#" class="btn" onclick="showSection('contact')">ส่งข้อความ</a>
+            </div>
+
+            <div class="introduction">
+                <h2>ยินดีที่ได้รู้จักค่ะ 💖</h2>
+                <p>
+                    ฉันชื่อณัฐธิดา ยาติกุล ชื่อเล่นวาวา ตอนนี้กำลังศึกษาอยู่ในระดับมัธยมปลาย ปวช.2 ฉันมีความหลงใหลในการใช้ชีวิตที่เรียบง่าย แต่มีระเบียบวินัย 
+                    ความสนใจหลักของฉันคือโลกของเทคโนโลยี โดยเฉพาะอย่างยิ่งการออกแบบและพัฒนาเว็บไซต์ ซึ่งเป็นเป้าหมายในอนาคตของฉัน
+                </p>
+                <p>
+                    นอกเหนือจากการเรียน ฉันชอบใช้เวลาอยู่กับการจัดการพื้นที่รอบตัวให้สะอาดและเป็นระเบียบ ซึ่งสิ่งนี้สะท้อนมาถึงวิธีการทำงานของฉัน
+                    ที่ชอบวางแผนงานอย่างเป็นขั้นตอนและมีความละเอียดรอบคอบ เว็บไซต์นี้จัดทำขึ้นเพื่อแสดงความเป็นตัวตน ความสามารถ และความสนใจของฉันค่ะ
+                </p>
+            </div>
+            
+            <div class="contact-info-short">
+                <h3>ช่องทางการติดต่อแบบง่าย 💬</h3>
+                <p>📞 โทรศัพท์: 0929090820</p>
+                <p>📧 อีเมล: natthidayatikul@gmail.com</p>
+                <p>💬 Line ID: natthida.ya</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2>ประวัติการศึกษา 🎓</h2>
+        <table class="edu-table">
+            <thead>
+                <tr>
+                    <th>ระดับการศึกษา</th>
+                    <th>สถาบัน</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>อนุบาล 1 – 3</td>
+                    <td>โรงเรียนมุสลิมสตูลวิทยา</td>
+                </tr>
+                <tr>
+                    <td>ประถมศึกษา ป.1</td>
+                    <td>โรงเรียนบ้านปากละงู</td>
+                </tr>
+				<tr>
+                    <td>ประถมศึกษา ป.2-3</td>
+                    <td>โรงเรียนหงษ์หยกบำรุง</td>
+                </tr>
+				<tr>
+                    <td>ประถมศึกษา ป.4-6</td>
+                    <td>โรงเรียนบ้านปากละงู</td>
+                </tr>
+                <tr>
+                    <td>มัธยมต้น (ม.1 – ม.3)</td>
+                    <td>โรงเรียนมุสลิมสตูลวิทยา</td>
+                </tr>
+				<tr>
+                    <td>มัธยมปลาย (ปวช.1)</td>
+                    <td>วิทยาลัยเทคนิคถลาง</td>
+                </tr>
+            </tbody>
+        </table>
+      
+ 
+
+        <h2>รูปภาพใบรับรอง (Certificates) 🖼️</h2>
+        <div class="certificate-gallery">
+            <img src="1.png" alt="ใบรับรองที่ 1">
+            <img src="2.png" alt="ใบรับรองที่ 2">
+            <img src="3.png" alt="ใบรับรองที่ 3">
+            <img src="4.png" alt="ใบรับรองที่ 4">
+        </div>
+        <br>
+        <hr style="border-color: #f2c9b4;">
+        <div class="future">
+            <h3>🎯 เป้าหมายในอนาคต</h3>
+            <p>อยากเรียนต่อด้านเทคโนโลยีสารสนเทศ เพื่อพัฒนาเว็บไซต์และแอปพลิเคชันของตัวเอง</p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>ทักษะและความสามารถ ✨</h2>
+        <p>ทักษะที่เกี่ยวข้องกับความสนใจและเป้าหมายในอนาคต</p>
+        
+        <h3>💻 ทักษะด้านเทคโนโลยี</h3>
+        <div class="skills-container">
+            <div class="skill-card">HTML/CSS (พื้นฐาน)</div>
+            <div class="skill-card">การใช้งาน Microsoft Office (Word, Excel)</div>
+            <div class="skill-card">การค้นคว้าข้อมูลออนไลน์</div>
+            <div class="skill-card">การใช้โปรแกรมตัดต่อภาพพื้นฐาน (เช่น Canva)</div>
+        </div>
+
+        <h3>📚 ทักษะด้านอื่น ๆ</h3>
+        <div class="skills-container">
+            <div class="skill-card">การจัดการเวลาและการจัดระเบียบ</div>
+            <div class="skill-card">ภาษาอังกฤษ (ระดับพื้นฐาน)</div>
+            <div class="skill-card">ความละเอียดรอบคอบ</div>
+            <div class="skill-card">การทำงานร่วมกับผู้อื่น (Teamwork)</div>
+        </div>
+        
+        <h2 style="margin-top: 30px;">หลักการและค่านิยมในการทำงาน 💡</h2>
+        <div class="future">
+            <p>🌟 <strong>ความละเอียดรอบคอบ:</strong> เชื่อว่าการตรวจสอบงานซ้ำหลายครั้งจะช่วยลดข้อผิดพลาด และนำไปสู่ผลลัพธ์ที่ดีที่สุด</p>
+            <p>✅ <strong>การจัดระเบียบ:</strong> การจัดเตรียมเครื่องมือและสภาพแวดล้อมให้พร้อมก่อนเริ่มงาน ช่วยให้การทำงานมีประสิทธิภาพและรวดเร็วขึ้น</p>
+            <p>💡 <strong>การเรียนรู้ต่อเนื่อง:</strong> เปิดรับเทคโนโลยีและวิธีการทำงานใหม่ ๆ เสมอ เพื่อนำมาพัฒนาตนเองให้ทันโลกดิจิทัล</p>
+        </div>
+
+    </section>
+
+    <section id="hobby">
+        <h2>งานอดิเรกของฉัน (รวม 4 อย่าง) 🌈</h2>
+        <div class="hobby-gallery">
+            <div class="hobby-card">
+                <img src="จัดห้อง.jpg" alt="จัดห้อง">
+                <h3>จัดห้อง/ทำความสะอาด 🧹</h3>
+                <p>รู้สึกดีและสบายใจเมื่อเห็นห้องสะอาดเหมือนได้เริ่มต้นใหม่ทุกวัน</p>
+            </div>
+            <div class="hobby-card">
+                <img src="เที่ยว.jpg" alt="เที่ยว">
+                <h3>ท่องเที่ยว 🗺️</h3>
+                <p>ช่วยให้ผ่อนคลายและได้เปิดโลกทัศน์</p>
+            </div>
+            <div class="hobby-card">
+                <img src="เขียน.jpg" alt="เขียน">
+                <h3>เขียนบันทึก/ไดอารี่ ✍️</h3>
+                <p>ชอบลายมือตัวเองและรู้สึกสงบตอนเขียนบันทึก</p>
+            </div>
+            <div class="hobby-card">
+                <img src="ถ่ายรูป.jpg" alt="ถ่ายรูป">
+                <h3>ถ่ายรูป 📸</h3>
+                <p>การถ่ายรูปเก็บความทรงจำคือความสุขของฉันเลย</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>ติดต่อฉัน 💌</h2>
+        <form onsubmit="sendMessage(event)">
+            <label>ชื่อของคุณ</label>
+            <input type="text" id="name" placeholder="กรอกชื่อของคุณ" required>
+
+            <label>อีเมล</label>
+            <input type="email" id="email" placeholder="example@email.com" required>
+
+            <label>ข้อความ</label>
+            <textarea id="message" placeholder="พิมพ์ข้อความของคุณที่นี่..." required></textarea>
+
+            <button type="submit">ส่งข้อความ</button>
+        </form>
+
+        <div class="social-links">
+            <a href="https://line.me/ti/p/VmsWhtiQhp">💬 Line</a>
+            <a href="https://www.instagram.com/axgxst.1_frx_?igsh=MXBndGJrazQ4N3loZA%3D%3D">📸 Instagram</a>
+            <a href="https://www.facebook.com/share/1GQ69gqM2b/">📘 Facebook</a>
+        </div>
+    </section>
+
+    <footer>© 2025 เว็บไซต์แนะนำตัวโดย วาวา 💖</footer>
+
+    <div class="decoration-element one"></div>
+    <div class="decoration-element two"></div>
+    <div class="decoration-element three"></div>
+    <div class="decoration-element four"></div>
+    
+    <div class="decoration-heart heart-one">💖</div>
+    <div class="decoration-star star-one">★</div>
+    <div class="decoration-heart heart-two">💖</div>
+    <div class="decoration-star star-two">★</div>
+
+    <div class="decoration-sparkle sparkle-a">✨</div>
+    <div class="decoration-sparkle sparkle-b">✨</div>
+    <div class="decoration-small-heart small-heart-a"></div>
+    <div class="decoration-small-heart small-heart-b"></div>
+    <div class="decoration-circle circle-a"></div>
+    <div class="decoration-circle circle-b"></div>
+    <div class="decoration-star star-three">★</div>
+    <div class="decoration-heart heart-three">💖</div>
+
+
+    <script>
+        // 💡 ฟังก์ชันหลักในการสลับหน้า (SPA Style)
+        function showSection(targetId) {
+            // 1. ซ่อนทุกส่วน
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // 2. แสดงส่วนที่ต้องการ
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                window.scrollTo(0, 0); 
+            }
+
+            // 3. จัดการ Menu Highlight
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            const activeLink = document.querySelector(`nav a[data-target="${targetId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+
+        // 📩 ฟังก์ชันส่งข้อความ (ตัวอย่าง alert)
+        function sendMessage(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            alert('ขอบคุณสำหรับข้อความนะ ' + name + ' 💕');
+        }
+
+        // 🚀 ตั้งค่าเริ่มต้นเมื่อโหลดหน้า
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault(); 
+                    const targetId = link.getAttribute('data-target');
+                    showSection(targetId);
+                });
+            });
+
+            const initialTarget = window.location.hash.substring(1) || 'home';
+            showSection(initialTarget);
+        });
+    </script>
+</body>
+</html>
